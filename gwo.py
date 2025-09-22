@@ -177,6 +177,11 @@ class GrayWolfOptimizer:
         ax2.set_title('Convergence')
         ax2.set_xlabel('Iteration')
         ax2.set_ylabel('Best Fitness')
+        
+        # Cố định scale cho convergence plot
+        ax2.set_xlim(0, 100)      # Trục hoành: 0-100 iterations
+        ax2.set_ylim(-0.5, 12)    # Trục tung: -0.5 đến 12 fitness
+        
         ax2.grid(True)
         
         def animate(frame):
@@ -190,8 +195,7 @@ class GrayWolfOptimizer:
                 # Update convergence plot
                 if frame < len(self.convergence_curve):
                     line.set_data(range(frame + 1), self.convergence_curve[:frame + 1])
-                    ax2.relim()
-                    ax2.autoscale_view()
+                    # KHÔNG gọi relim() và autoscale_view() để giữ scale cố định
                 
             return scat, alpha_point, line
         
